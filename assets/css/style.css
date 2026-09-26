@@ -800,6 +800,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .project-img-django i { color: #44b78b; }
 
+.project-img-xdm {
+  background: linear-gradient(135deg, #07131e 0%, #0d4058 55%, #112240 100%);
+  border-bottom: 2px solid rgba(57, 224, 206, 0.28);
+}
+.project-img-xdm i { color: #39e0ce; }
+
 .project-content {
   padding: 24px;
   flex: 1;
