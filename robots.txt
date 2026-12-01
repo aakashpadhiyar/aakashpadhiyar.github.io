@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aakashpadhiyar.github.io/sitemap.xml

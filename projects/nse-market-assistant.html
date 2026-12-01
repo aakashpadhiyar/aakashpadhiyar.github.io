@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>NSE Market Assistant | Google Gemini &amp; Telegram · Aakash Padhiyar</title>
+  <meta name="description" content="How Aakash Padhiyar used live NIFTY 50 price and volume data, Google Gemini, and Telegram to automate market briefings and alerts.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/nse-market-assistant.html">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/nse-market-assistant.html">
+  <meta property="og:title" content="NSE Market Assistant | Aakash Padhiyar">
+  <meta property="og:description" content="A workflow that turns live NIFTY 50 data into Gemini-generated market briefs and Telegram alerts.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/nse-market-assistant.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/nse-market-assistant.html",
+          "name": "NSE Market Assistant",
+          "description": "A case study on using live NIFTY 50 market data, Google Gemini, and Telegram to send market briefings and alerts.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/nse-market-assistant.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/nse-market-assistant.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "NSE Market Assistant" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">NSE Market Assistant</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">LLM application · Fintech</p>
+        <h1 id="case-title">NSE Market Assistant</h1>
+        <p class="case-lede">A workflow that uses Google Gemini to turn live NIFTY 50 price and volume data into short market briefings and Telegram alerts.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="data">
+        <h2 id="data">Collect and serve market data</h2>
+        <p>Scheduled jobs collect data from India’s National Stock Exchange (NSE), including pre-open market data, block deals, and delivery positions. A Next.js dashboard receives live updates through WebSockets so readers can review the market alongside the written briefing.</p>
+      </section>
+      <section class="case-section" aria-labelledby="gemini">
+        <h2 id="gemini">Give Gemini market context</h2>
+        <p>Recent NIFTY 50 price and volume data go into the prompt. Gemini uses that context to draft a short briefing about market movement and volume trends.</p>
+      </section>
+      <section class="case-section" aria-labelledby="delivery">
+        <h2 id="delivery">Send briefings and alerts</h2>
+        <p>The Telegram Bot API delivers daily summaries and alerts during market hours. Scheduled delivery keeps the briefing workflow separate from the dashboard that displays live market data.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="bhaav-pilot.html">Bhaav Pilot · NSE research and paper trading</a>
+    </nav>
+  </main>
+</body>
+</html>

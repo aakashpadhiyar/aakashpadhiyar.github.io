@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7ef">
-  <title>Aakash Padhiyar | Applied AI Engineer</title>
-  <meta name="description" content="Aakash Padhiyar builds applied AI tools for live market analytics, document understanding, and workflow automation.">
+  <title>Aakash Padhiyar | Applied AI Engineer, LLMs &amp; Automation</title>
+  <meta name="description" content="Aakash Padhiyar is an applied AI engineer in Gandhinagar, India. Explore Bhaav Pilot, his Gemini-powered market assistant, and his multilingual StudyAI tutor design.">
   <meta name="author" content="Aakash Padhiyar">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://aakashpadhiyar.github.io/">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta property="og:type" content="website">
@@ -20,6 +21,28 @@
   <meta name="twitter:description" content="LLM applications, live market data, and practical workflow automation.">
   <meta name="twitter:image" content="https://aakashpadhiyar.github.io/assets/img/portrait-social.jpg">
   <meta name="twitter:image:alt" content="Aakash Padhiyar on a rocky coast in golden light">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://aakashpadhiyar.github.io/#profile",
+      "url": "https://aakashpadhiyar.github.io/",
+      "name": "Aakash Padhiyar | Applied AI Engineer",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+        "name": "Aakash Padhiyar",
+        "jobTitle": "Applied AI Engineer",
+        "url": "https://aakashpadhiyar.github.io/",
+        "image": "https://aakashpadhiyar.github.io/assets/img/portrait-social.jpg",
+        "description": "Applied AI engineer in Gandhinagar, India, building tools for live market briefings and document understanding.",
+        "sameAs": [
+          "https://github.com/aakashpadhiyar",
+          "https://www.linkedin.com/in/aakashpadhiyar"
+        ]
+      }
+    }
+  </script>
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <script src="assets/js/main.js" defer></script>
   <!-- Google Tag Manager -->
@@ -93,7 +116,7 @@
           <a class="line-link" href="https://github.com/aakashpadhiyar">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
         </div>
 
-        <article class="project feature">
+        <article class="project feature" id="nse-market-assistant">
           <div class="project-copy">
             <p class="overline project-type">LLM application · Fintech</p>
             <h3>NSE Market Assistant</h3>
@@ -102,6 +125,7 @@
               <summary>Implementation notes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7v14"/></svg></summary>
               <p>Scheduled jobs collect market data. The dashboard receives live updates over WebSockets. Price and volume data provide context for the Gemini prompts.</p>
             </details>
+            <a class="line-link" href="projects/nse-market-assistant.html">Read the NSE Market Assistant case study</a>
           </div>
           <div class="project-visual" aria-label="Market assistant data flow">
             <p class="overline visual-label">From market data to market brief</p>
@@ -123,12 +147,15 @@
         </article>
 
         <div class="project-index">
-          <article class="project index-row">
+          <article class="project index-row" id="bhaav-pilot">
             <div class="index-label overline">Fintech <span>Android &amp; web</span></div>
             <div class="project-copy">
               <h3>Bhaav Pilot</h3>
               <p>Built an NSE research and paper-trading platform with live charts, screeners, options research, and a simulated portfolio for practicing trades.</p>
-              <a class="line-link" href="https://play.google.com/store/apps/details?id=com.aakashpadhiyar.ainsetrader">View on Google Play <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+              <div class="project-links">
+                <a class="line-link" href="projects/bhaav-pilot.html">Read the Bhaav Pilot case study</a>
+                <a class="line-link" href="https://play.google.com/store/apps/details?id=com.aakashpadhiyar.ainsetrader">View on Google Play <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+              </div>
             </div>
             <img class="project-icon" src="assets/img/bhaav-pilot-icon.webp" width="176" height="176" loading="lazy" alt="">
           </article>
@@ -198,7 +225,7 @@
     <div class="shell section profile-grid">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
-        <p>I work at the intersection of AI and backend engineering. Speech analytics taught me to pay attention to data quality. Building for live markets taught me how much timing and delivery matter.</p>
+        <p>I’m Aakash Padhiyar, an applied AI engineer based in Gandhinagar, India. I build Gemini workflows for live market briefings and designed StudyAI, a multilingual document tutor. My background spans backend engineering and speech analytics.</p>
         <p class="education">Studied information technology at Dr. Babasaheb Ambedkar Open University, 2022–2025.</p>
       </section>
       <section id="certifications" aria-labelledby="certifications-title">
