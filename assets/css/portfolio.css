@@ -418,7 +418,17 @@ h3 { font-size: clamp(1.45rem, 2.45vw, 2.4rem); font-weight: 700; letter-spacing
 .study-marker span { display: grid; min-width: 2.2em; min-height: 2.15em; place-items: center; border: 1px solid var(--line); }
 .study-marker span + span { border-left: 0; }
 .study-marker span:first-child { background: var(--acid); color: var(--ink); }
-.xdm-icon { width: clamp(42px, 6.8vw, 88px); justify-self: end; }
+.project-icon { width: clamp(42px, 6.8vw, 88px); justify-self: end; }
+
+.event-mark {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--acid);
+}
+
+.event-mark .icon { width: 58%; height: auto; }
 
 /* Experience and profile */
 .experience { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(27px, 6.2vw, 88px); }
@@ -531,7 +541,7 @@ h3 { font-size: clamp(1.45rem, 2.45vw, 2.4rem); font-weight: 700; letter-spacing
   .index-label { grid-column: 1 / -1; }
   .index-label span { display: inline; }
   .index-label span::before { content: "· "; }
-  .index-row .study-marker, .index-row .xdm-icon { align-self: start; }
+  .index-row .study-marker, .index-row .project-icon { align-self: start; }
 
   .experience-row { grid-template-columns: minmax(0, 1fr); }
   .skills-list div, .skills-list div:first-child { padding: 1rem 0; }
