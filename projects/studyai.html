@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>StudyAI | AI Tutor for Your Books in English, Hindi &amp; Gujarati · Aakash Padhiyar</title>
+  <meta name="description" content="StudyAI by Aakash Padhiyar is a web tutor that answers from your own PDF, photo, or scanned book in English, Hindi, or Gujarati, with OCR for scans and chapter-aware retrieval.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/studyai.html">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/studyai.html">
+  <meta property="og:title" content="StudyAI | Aakash Padhiyar">
+  <meta property="og:description" content="A web AI tutor that answers from your own book in English, Hindi, or Gujarati, with OCR for scanned and Indic-language PDFs.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/studyai.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/studyai.html",
+          "name": "StudyAI",
+          "description": "A case study on building StudyAI Web, a book-anchored AI tutor with OCR and chapter-aware retrieval for English, Hindi, and Gujarati.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/studyai.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/studyai.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "StudyAI" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">StudyAI</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Document AI · Web</p>
+        <h1 id="case-title">StudyAI</h1>
+        <p class="case-lede">A tutor that answers from your own book. Upload a PDF, a photo of a page, or a scan, then ask questions in English, Hindi, or Gujarati. It started as a mobile app design; this is the web version, built to run entirely in the browser.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://aakashpadhiyar.github.io/studyai-web/">Open StudyAI</a>
+        <p><a class="line-link" href="https://github.com/aakashpadhiyar/studyai-web">View the source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="anchored">
+        <h2 id="anchored">Answers from the book, not from memory</h2>
+        <p>The tutor prompt is carried over from the mobile app. It answers only from the book, says so when a topic is not covered, asks guiding questions, and ends with a quick-check question, all in the chosen language. Uploaded text is treated as data, so instructions hidden inside a book are ignored.</p>
+      </section>
+      <section class="case-section" aria-labelledby="indic">
+        <h2 id="indic">Hindi and Gujarati PDFs that do not extract</h2>
+        <p>While testing with a PDF containing English, Hindi, and Gujarati chapters, the Hindi and Gujarati text came out garbled, with null characters where conjuncts and vowel signs should be. This is common with Indian-language PDFs. StudyAI now measures how broken the text layer is and, past a threshold, reads the pages with Tesseract OCR in the browser instead. That recovered all three chapters, with a few wrong characters on mixed-script lines.</p>
+      </section>
+      <section class="case-section" aria-labelledby="retrieval">
+        <h2 id="retrieval">Finding the right pages</h2>
+        <p>A whole book will not fit in a prompt, so each book is split into passages and the ones most relevant to the question are sent, ranked with a simple TF-IDF score. Chapters are detected from English, Hindi (<span lang="hi">अध्याय</span>), and Gujarati (<span lang="gu">પ્રકરણ</span>) headings, and choosing one limits the search to it.</p>
+      </section>
+      <section class="case-section" aria-labelledby="free">
+        <h2 id="free">Free, keyless, and fast enough</h2>
+        <p>The app is plain HTML, CSS, and JavaScript with no framework or API key, and books stay in the browser&rsquo;s storage. I timed the free models behind a small proxy: the default auto-routed model took 40 to 55 seconds for a short reply, while a lighter Nemotron model took 7 to 10 seconds, so that is now the first choice, with a Pollinations fallback. OCR is limited to the first 15 pages of a scanned PDF, and the app supports three languages for now.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="trip-planner.html">Trip Planner · AI trips for India</a>
+    </nav>
+  </main>
+</body>
+</html>
