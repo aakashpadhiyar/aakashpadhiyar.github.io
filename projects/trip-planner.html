@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Trip Planner | AI Trip Planning for India · Aakash Padhiyar</title>
+  <meta name="description" content="Trip Planner by Aakash Padhiyar is an AI trip planner for India: enter where, when, and a budget in rupees and get routes with change-over points, stays, hidden gems, local food, and a map.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/trip-planner.html">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/trip-planner.html">
+  <meta property="og:title" content="Trip Planner | Aakash Padhiyar">
+  <meta property="og:description" content="A web project that plans multi-mode trips in India with free AI, a road-route map, and a budget breakdown in rupees.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/trip-planner.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/trip-planner.html",
+          "name": "Trip Planner",
+          "description": "A case study on building Trip Planner, an AI trip planner for India that compares transport modes and plans stays, food, and a day-by-day itinerary.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/trip-planner.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/trip-planner.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Trip Planner" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Trip Planner</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Travel · Web</p>
+        <h1 id="case-title">Trip Planner</h1>
+        <p class="case-lede">An AI trip planner for India. Enter where you start, where you are going, the date, the number of days, and a budget in rupees. It returns a route for each transport mode, with the exact places to change, plus stays, local food, hidden gems, and a day-by-day itinerary.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://github.com/aakashpadhiyar/trip-planner">View the source on GitHub</a>
+      </header>
+
+      <section class="case-section" aria-labelledby="routes">
+        <h2 id="routes">Every route, with where to change</h2>
+        <p>Pick up to two of flight, train, bus, and car. Each mode comes back as one end-to-end route broken into legs with operator, duration, and cost, and a clear &ldquo;change at&rdquo; note, for example a bus to Delhi ISBT, a flight to Srinagar, then a local taxi. A cost breakdown compares the estimated total with the budget.</p>
+      </section>
+      <section class="case-section" aria-labelledby="explore">
+        <h2 id="explore">Stays, hidden gems, and local food</h2>
+        <p>Each plan lists hotels with a price per night, places to visit, lesser-known hidden gems, local dishes with where to eat them, and a day-by-day itinerary. Sections collapse and expand, and place and food cards show Wikipedia photos when a match is found. All prices are AI estimates, so the app tells visitors to verify before booking.</p>
+      </section>
+      <section class="case-section" aria-labelledby="map">
+        <h2 id="map">Search that understands places</h2>
+        <p>The From and To fields suggest towns, cities, and areas from OpenStreetMap as you type, with an icon for each type of place and a swap button in a segmented search bar. Picking both draws the road route on a Leaflet map with the distance and drive time from OSRM.</p>
+      </section>
+      <section class="case-section" aria-labelledby="free-ai">
+        <h2 id="free-ai">Free AI, no API key</h2>
+        <p>The app is plain HTML, CSS, and JavaScript with no framework or npm packages. Each plan is split into three requests that run in parallel against a free AI gateway, behind a small Node server. I tested the other free endpoints and dropped the ones that needed credits or a sign-in. A free Pollinations fallback handles the case where the gateway fails. For static hosting, the repository includes a Cloudflare Worker version of the proxy that only accepts requests from the portfolio origin and caps output size.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="snowfinder.html">Snowfinder · live snowfall across weather models</a>
+    </nav>
+  </main>
+</body>
+</html>
