@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Snowfinder | Live Snowfall, History &amp; Forecast · Aakash Padhiyar</title>
+  <meta name="description" content="Snowfinder by Aakash Padhiyar is a live snowfall dashboard that detects your location and cross-checks forecast models and government sources for current, past, and upcoming snow.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/snowfinder.html">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/snowfinder.html">
+  <meta property="og:title" content="Snowfinder | Aakash Padhiyar">
+  <meta property="og:description" content="A web project that verifies snowfall across weather models, government sources, news, and social posts.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/snowfinder.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/snowfinder.html",
+          "name": "Snowfinder",
+          "description": "A case study on building Snowfinder, a snowfall dashboard that cross-checks weather models and government sources.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/snowfinder.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/snowfinder.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Snowfinder" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Snowfinder</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Weather · Web</p>
+        <h1 id="case-title">Snowfinder</h1>
+        <p class="case-lede">A snowfall dashboard that detects your location and shows live, past, and upcoming snow. Instead of trusting one forecast, it compares many weather models and government sources side by side.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://aakashpadhiyar.github.io/snowfinder/">Open Snowfinder</a>
+        <p><a class="line-link" href="https://github.com/aakashpadhiyar/snowfinder">View the source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="verify">
+        <h2 id="verify">Check snowfall across sources</h2>
+        <p>A single forecast can be wrong about snow. Snowfinder lines up seven weather models (ECMWF, NOAA GFS, DWD ICON, Environment Canada GEM, Météo-France, UK Met Office, and JMA) and labels each day high, medium, or low agreement. It also reads about 80 ensemble runs to estimate the chance of at least 1 cm and at least 10 cm of snow, and compares both with a MET Norway forecast and ten years of local climate history.</p>
+      </section>
+      <section class="case-section" aria-labelledby="live-history">
+        <h2 id="live-history">Live, history, and upcoming in one view</h2>
+        <p>The dashboard shows what is happening now, with a cross-check against other sources and, in the US, a National Weather Service station. A 7 or 10 day forecast links to an hourly chart for any day. The history view adds the last week, eight seasons of totals, and typical monthly snowfall from ERA5 reanalysis data.</p>
+      </section>
+      <section class="case-section" aria-labelledby="warnings">
+        <h2 id="warnings">Warnings, news, and social posts</h2>
+        <p>Official alerts come from the US National Weather Service and Environment Canada. Model-based flags cover heavy snow, blowing snow, and dangerous cold, and each flag is labelled as not official. For other countries the app links to the national weather service. Recent news and public posts sit in their own tab as unverified context.</p>
+      </section>
+      <section class="case-section" aria-labelledby="speed">
+        <h2 id="speed">Fast by default, without a build step</h2>
+        <p>Snowfinder uses plain HTML, CSS, and JavaScript with no framework or npm packages. Requests run in parallel with caching, each panel renders as soon as its data arrives, and slower sources such as the 10-year archive and news load only when needed. A small Python standard-library server detects the visitor&rsquo;s location from their IP address, and the page falls back to public lookup services when that server is not running, as on GitHub Pages.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="nse-market-assistant.html">NSE Market Assistant · Gemini briefings and alerts</a>
+    </nav>
+  </main>
+</body>
+</html>
