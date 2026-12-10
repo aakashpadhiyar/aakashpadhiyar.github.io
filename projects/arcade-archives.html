@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Arcade Archives | Retro Arcade Games in the Browser · Aakash Padhiyar</title>
+  <meta name="description" content="Arcade Archives by Aakash Padhiyar is a vintage arcade hub with Pac-Man, Donkey Kong, and Defender written from scratch in HTML, CSS, and JavaScript, with a free AI announcer.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/arcade-archives.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/arcade-archives.html">
+  <meta property="og:title" content="Arcade Archives | Aakash Padhiyar">
+  <meta property="og:description" content="Three arcade classics rebuilt from scratch in plain JavaScript, with original ghost AI, pixel-art rendering, and a free AI announcer.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/arcade-archives.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/arcade-archives.html",
+          "name": "Arcade Archives",
+          "description": "A case study on building Arcade Archives, a retro arcade hub with Pac-Man, Donkey Kong, and Defender written from scratch in plain JavaScript.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/arcade-archives.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/arcade-archives.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Arcade Archives" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Arcade Archives</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Games · Web</p>
+        <h1 id="case-title">Arcade Archives</h1>
+        <p class="case-lede">A vintage arcade hub with three playable classics, Pac-Man, Donkey Kong, and Defender, each rebuilt from scratch in plain HTML, CSS, and JavaScript. It opens with a Pac-Man loading screen, has a pixel-art cabinet look with CRT scanlines, and uses a free AI model as the arcade announcer.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://aakashpadhiyar.github.io/arcade-archives/">Play Arcade Archives</a>
+        <p><a class="line-link" href="https://github.com/aakashpadhiyar/arcade-archives">View the source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="pacman">
+        <h2 id="pacman">Pac-Man with the real rules</h2>
+        <p>The maze is the classic 28 by 31 grid with 244 dots. Each ghost uses its original targeting: Blinky chases Pac-Man, Pinky aims four tiles ahead (including the original upward-aiming overflow quirk), Inky uses a vector from Blinky, and Clyde retreats when close. Scatter and chase timers, frightened mode with the 200, 400, 800, 1600 chain, ghost-house release counters, Blinky&rsquo;s speed-up as dots run low, fruit, tunnels, and the per-level speed tables are all in. Movement is tile-based with a fixed 60 Hz step.</p>
+      </section>
+      <section class="case-section" aria-labelledby="kong-defender">
+        <h2 id="kong-defender">Donkey Kong and Defender</h2>
+        <p>Donkey Kong is the barrel stage: sloped girders, ladders, barrels that roll, fall off edges, and sometimes take ladders, oil-drum fireballs that climb toward you, hammers, jump-over scoring, fall damage, and a bonus timer. Defender is a wrapping world with a radar minimap, a momentum ship, lasers, smart bombs, hyperspace, landers that abduct humanoids and turn into mutants, bombers that lay mines, and a planet that explodes if every human is lost.</p>
+      </section>
+      <section class="case-section" aria-labelledby="pixels">
+        <h2 id="pixels">Pixel art with no assets</h2>
+        <p>Every sprite is drawn in code. Ghosts, Mario, and ships are small character grids or rectangles painted onto a low-resolution canvas, then scaled up with nearest-neighbor rendering so the pixels stay crisp. The Donkey Kong and Defender screens are sized to fill about 90 percent of the window height, with controls and credits in a single line below.</p>
+      </section>
+      <section class="case-section" aria-labelledby="ai">
+        <h2 id="ai">A free AI announcer</h2>
+        <p>The home page greets you, and each game gives a tip at the start and a message at game over, written by the free Pollinations text API with no key. The call has a six-second timeout and falls back to built-in lines, so no game ever waits on the network. I tested the shipped code with headless scripts that play thousands of frames of random input and a scripted run that climbs Donkey Kong to the top, to confirm the movement, ghost, and enemy logic never produce invalid positions.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="codelens.html">CodeLens · architecture visualizer and repo auditor</a>
+    </nav>
+  </main>
+</body>
+</html>
