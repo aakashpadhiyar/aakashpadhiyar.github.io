@@ -69,7 +69,7 @@
       <header class="case-heading">
         <p class="overline">Desktop · macOS</p>
         <h1 id="case-title">Indie Player Pro</h1>
-        <p class="case-lede">A free, lightweight Android player for Apple Silicon Macs. It runs Android 12 on Google's official Android Emulator with GPU acceleration, then adds the things that make games playable on a Mac: per-game keymapping, keyboard and trackpad input, rotation that keeps touches accurate, and a local automation server for AI tools. The app is a 3.1 MB download; Android itself is fetched from Google on first launch.</p>
+        <p class="case-lede">A free, lightweight Android player for Apple Silicon Macs. It runs Indie OS, its own custom build of Android 12, on the Android Emulator with GPU acceleration, then adds the things that make games playable on a Mac: per-game keymapping, keyboard and trackpad input, rotation that keeps touches accurate, and a local automation server for AI tools. The app is a 3.1 MB download; Indie OS is fetched from GitHub on first launch.</p>
         <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
         <a class="action action-dark" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">Download for Mac</a>
         <p><a class="line-link" href="https://aakashpadhiyar.github.io/Indie-Player/">Visit the Indie Player Pro website</a> · closed source</p>
@@ -77,11 +77,11 @@
 
       <section class="case-section" aria-labelledby="architecture">
         <h2 id="architecture">A small app around the official emulator</h2>
-        <p>Instead of shipping its own virtual machine, Indie Player Pro runs Google's Android Emulator as a separate, unmodified, headless process, with QEMU on Apple's Hypervisor and host-GPU graphics through gfxstream. A Rust engine talks to it over gRPC: it streams frames, sends multi-touch and keyboard events, and manages boot, settings, and shutdown. A SwiftUI app draws the frames with Metal and handles windows, menus, and input. The two are joined with UniFFI, so the Mac app stays a few megabytes and the engine logic is unit-tested in Rust.</p>
+        <p>Instead of writing its own virtual machine, Indie Player Pro runs Google's Android Emulator, unmodified, as a separate headless process, with QEMU on Apple's Hypervisor and host-GPU graphics through gfxstream. A Rust engine talks to it over gRPC: it streams frames, sends multi-touch and keyboard events, and manages boot, settings, and shutdown. A SwiftUI app draws the frames with Metal and handles windows, menus, and input. The two are joined with UniFFI, so the Mac app stays a few megabytes and the engine logic is unit-tested in Rust.</p>
       </section>
       <section class="case-section" aria-labelledby="first-run">
         <h2 id="first-run">First run without the bulk</h2>
-        <p>The DMG contains only the Mac app, compressed with LZMA. On first launch, a setup module downloads the emulator, the platform tools, and an Android 12 image from Google, checks each file against Google's published SHA-1 checksum, creates the virtual device, and installs starter apps from F-Droid. It then applies Lite mode, which hides the system bars, speeds up animations, and turns off Android apps a player doesn't need.</p>
+        <p>The DMG contains only the Mac app, compressed with LZMA. The Android itself is Indie OS, built from the Android Open Source Project on a rented cloud machine, with the system bars, animations and unused apps changed in the system image. It is packed with zstd, encrypted with AES-256-GCM and signed with Ed25519, then hosted as a GitHub release; the app checks the signature and checksum before it unpacks anything. On first launch a setup module downloads Indie OS, the emulator and the platform tools, creates the virtual device and installs starter apps from F-Droid. Disk use stays small: the data disk is sparse and only fills as you use it, snapshots are off by default, and Settings can move everything to any disk or folder.</p>
       </section>
       <section class="case-section" aria-labelledby="keymapping">
         <h2 id="keymapping">Keymapping that works in real games</h2>
