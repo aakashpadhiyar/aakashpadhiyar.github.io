@@ -69,7 +69,7 @@
       <header class="case-heading">
         <p class="overline">Desktop · macOS</p>
         <h1 id="case-title">Indie Player Pro</h1>
-        <p class="case-lede">A free, lightweight Android player for Apple Silicon Macs. It runs Indie OS, its own custom build of Android 12, on the Android Emulator with GPU acceleration, then adds the things that make games playable on a Mac: per-game keymapping, keyboard and trackpad input, rotation that keeps touches accurate, and a local automation server for AI tools. The app is a 3.1 MB download; Indie OS is fetched from GitHub on first launch.</p>
+        <p class="case-lede">A free, lightweight Android player for Apple Silicon Macs. It runs Indie OS, its own custom build of Android 12, on the Android Emulator with GPU acceleration, then adds the things that make games playable on a Mac: per-game keymapping, keyboard and trackpad input, rotation that keeps touches accurate, and a local automation server for AI tools. The app is a 3.2 MB download; Indie OS is fetched from GitHub on first launch.</p>
         <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
         <a class="action action-dark" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">Download for Mac</a>
         <p><a class="line-link" href="https://aakashpadhiyar.github.io/Indie-Player/">Visit the Indie Player Pro website</a> · closed source</p>
@@ -90,6 +90,10 @@
       <section class="case-section" aria-labelledby="rotation">
         <h2 id="rotation">Rotation that keeps touches accurate</h2>
         <p>The emulator's frame stream mixes upright and sideways frames while Android is rotated, and touches have to be sent in the screen's original landscape orientation. The engine reads Android's actual rotation, turns any mismatched frame upright, and maps every click from what you see back to the panel, so taps land where you click in portrait and landscape and the window reshapes to fit. Any fingers still down are released when the window loses focus, so no touch gets stuck.</p>
+      </section>
+      <section class="case-section" aria-labelledby="home">
+        <h2 id="home">A home screen of just your apps</h2>
+        <p>Version 0.3.0 replaces the Android launcher with Indie Home, a tiny home screen (about 17 KB) that shows only Settings, a System apps folder and the apps you installed, with a tab in the title bar for each open app. Every installed app also gets its own icon in the Mac's Applications folder: opening it starts Android in the background and shows just that app, and closing the app quits the player. Indie OS 3 builds Indie Home in as the launcher, removes about 30 more bundled apps, and boots in about 20 seconds. Google Play stays optional and is downloaded from Google onto the user's own Mac, never hosted by the project.</p>
       </section>
       <section class="case-section" aria-labelledby="automation">
         <h2 id="automation">An MCP server for AI tools</h2>
