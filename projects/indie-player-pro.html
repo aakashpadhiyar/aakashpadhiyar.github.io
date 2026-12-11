@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Indie Player Pro | Android Player for Apple Silicon Macs · Aakash Padhiyar</title>
+  <meta name="description" content="Indie Player Pro by Aakash Padhiyar is a lightweight Android player for Apple Silicon Macs, with a Rust engine, a Swift app, per-game keymapping, and a local MCP server for AI tools.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/indie-player-pro.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/indie-player-pro.html">
+  <meta property="og:title" content="Indie Player Pro | Aakash Padhiyar">
+  <meta property="og:description" content="A 3 MB Android player for Apple Silicon Macs: Rust engine, Swift app, per-game keymapping, and a local MCP server for AI tools.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/indie-player-pro.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/indie-player-pro.html",
+          "name": "Indie Player Pro",
+          "description": "A case study on building Indie Player Pro, a lightweight Android player for Apple Silicon Macs with a Rust engine and a Swift app.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/indie-player-pro.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/indie-player-pro.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Indie Player Pro" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Indie Player Pro</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Desktop · macOS</p>
+        <h1 id="case-title">Indie Player Pro</h1>
+        <p class="case-lede">A free, lightweight Android player for Apple Silicon Macs. It runs Android 12 on Google's official Android Emulator with GPU acceleration, then adds the things that make games playable on a Mac: per-game keymapping, keyboard and trackpad input, rotation that keeps touches accurate, and a local automation server for AI tools. The app is a 3.1 MB download; Android itself is fetched from Google on first launch.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">Download for Mac</a>
+        <p><a class="line-link" href="https://aakashpadhiyar.github.io/Indie-Player/">Visit the Indie Player Pro website</a> · closed source</p>
+      </header>
+
+      <section class="case-section" aria-labelledby="architecture">
+        <h2 id="architecture">A small app around the official emulator</h2>
+        <p>Instead of shipping its own virtual machine, Indie Player Pro runs Google's Android Emulator as a separate, unmodified, headless process, with QEMU on Apple's Hypervisor and host-GPU graphics through gfxstream. A Rust engine talks to it over gRPC: it streams frames, sends multi-touch and keyboard events, and manages boot, settings, and shutdown. A SwiftUI app draws the frames with Metal and handles windows, menus, and input. The two are joined with UniFFI, so the Mac app stays a few megabytes and the engine logic is unit-tested in Rust.</p>
+      </section>
+      <section class="case-section" aria-labelledby="first-run">
+        <h2 id="first-run">First run without the bulk</h2>
+        <p>The DMG contains only the Mac app, compressed with LZMA. On first launch, a setup module downloads the emulator, the platform tools, and an Android 12 image from Google, checks each file against Google's published SHA-1 checksum, creates the virtual device, and installs starter apps from F-Droid. It then applies Lite mode, which hides the system bars, speeds up animations, and turns off Android apps a player doesn't need.</p>
+      </section>
+      <section class="case-section" aria-labelledby="keymapping">
+        <h2 id="keymapping">Keymapping that works in real games</h2>
+        <p>Each game gets its own keymap of taps, a WASD joystick, swipes, mouse-look, and macros, loaded only while that game is in front, with several layouts per game and F1 to switch. Keys are assigned by clicking Set and pressing the key. Testing in Free Fire found that the joystick sent its touch-down and first move in the same instant, and Unity-based games drop that move, so the engine now waits 30 milliseconds between them. After that change, the character ran, shot, ejected from the plane, and healed through keymapped keys.</p>
+      </section>
+      <section class="case-section" aria-labelledby="rotation">
+        <h2 id="rotation">Rotation that keeps touches accurate</h2>
+        <p>The emulator's frame stream mixes upright and sideways frames while Android is rotated, and touches have to be sent in the screen's original landscape orientation. The engine reads Android's actual rotation, turns any mismatched frame upright, and maps every click from what you see back to the panel, so taps land where you click in portrait and landscape and the window reshapes to fit. Any fingers still down are released when the window loses focus, so no touch gets stuck.</p>
+      </section>
+      <section class="case-section" aria-labelledby="automation">
+        <h2 id="automation">An MCP server for AI tools</h2>
+        <p>An optional automation server speaks the Model Context Protocol over HTTP. It is bound to 127.0.0.1, requires a bearer token, and rejects requests from web pages. It offers 25 tools: screenshots, taps, swipes, pinch, typing, a list of on-screen UI elements, orientation, app install and launch, keymap editing, and game keys that go through the same keymap as the keyboard. Claude Code used it to set up a full Free Fire keymap and play part of the training match, including the first kill.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="arcade-archives.html">Arcade Archives · retro arcade games in the browser</a>
+    </nav>
+  </main>
+</body>
+</html>
