@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>BitMeter | Menu Bar System Monitor for Apple Silicon Macs · Aakash Padhiyar</title>
+  <meta name="description" content="BitMeter by Aakash Padhiyar is a menu bar system monitor for Apple Silicon Macs, with a Rust sampling core and a Swift app showing CPU, GPU, memory, disk, network, temperature and battery readings.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/bitmeter.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/bitmeter.html">
+  <meta property="og:title" content="BitMeter | Aakash Padhiyar">
+  <meta property="og:description" content="A 1.5 MB system monitor for the macOS menu bar: Rust sampling core, Swift app, nine modules, no telemetry.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/bitmeter.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/bitmeter.html",
+          "name": "BitMeter",
+          "description": "A case study on building BitMeter, a menu bar system monitor for Apple Silicon Macs with a Rust sampling core and a Swift app.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/bitmeter.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/bitmeter.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "BitMeter" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">BitMeter</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Desktop · macOS</p>
+        <h1 id="case-title">BitMeter</h1>
+        <p class="case-lede">A free, open source system monitor for the menu bar of Apple Silicon Macs. Nine modules (CPU, GPU, memory, disk, sensors, network, battery, Bluetooth and a clock) each get their own menu bar item, their own popup and a choice of 28 widget styles. CPU load is split into efficiency and performance cores, the sensors module reads die, SSD and battery temperatures and system power in watts, and alerts fire when a value crosses a limit. The app is 1.5 MB, uses about 1.3% CPU and 17 MB of memory, and makes no network connections unless the optional public IP lookup is turned on.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://github.com/aakashpadhiyar/bitmeter/releases/latest/download/BitMeter.dmg">Download for Mac</a>
+        <p><a class="line-link" href="https://aakashpadhiyar.github.io/bitmeter/">Visit the BitMeter website</a> · <a class="line-link" href="https://github.com/aakashpadhiyar/bitmeter">source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="architecture">
+        <h2 id="architecture">A Rust sampling core under a Swift app</h2>
+        <p>A small Rust library does the sampling and the arithmetic. It reads per-core tick counters with host_processor_info, memory pages with host_statistics64, and 64-bit network byte counters through the NET_RT_IFLIST2 sysctl, so totals don't wrap at 4 GB the way the older interface counters do. Loads and rates come from the difference between two samples, with wrap-around handled and unit tested. The whole boundary with Swift is one C struct and two functions, compiled as a static library with link-time optimization. The Swift app draws everything: menu bar widgets as template images so they follow light and dark menu bars, SwiftUI popups and settings, and notifications. It also reads the sources that need Core Foundation, such as the GPU's performance statistics, power sources and Bluetooth battery levels.</p>
+      </section>
+      <section class="case-section" aria-labelledby="sensors">
+        <h2 id="sensors">Reading the hardware without root</h2>
+        <p>Everything is read-only and runs as the logged-in user. Apple Silicon temperatures come from the HID event system, which reports about thirty sensors on an M2 MacBook Air: die and device sensors from two power management units, the SSD, and the battery gauge. BitMeter averages the die sensors into one SoC reading and gives the rest readable names. Power comes from the System Management Controller: a Rust reader opens the SMC user client, asks for a key's type and size, then decodes the bytes, covering the float, fixed-point and integer formats used across Intel and Apple Silicon. Fan control would need a privileged helper to write to the SMC, so it was left out on purpose. Battery health had a surprise: on newer firmware the design and full-charge capacities sit inside a nested dictionary rather than at the top level, so the reader checks both.</p>
+      </section>
+      <section class="case-section" aria-labelledby="popups">
+        <h2 id="popups">A popup that climbed off the screen</h2>
+        <p>The first version used one large popup, and on a laptop screen it pushed past the top of the display. It fit when it opened; the trouble started a moment later, when the process list arrived and the popup grew. A shown popover keeps its bottom edge fixed, because AppKit measures windows from the bottom left, so new content pushed it upward. BitMeter now gives every module its own smaller popup, sizes each one itself before showing it, moves it back under its menu bar item whenever its height changes, and scrolls when the content is taller than the screen. A second bug came from settings: SwiftUI writes defaults while it is laying out a window, and reacting to that change immediately started a nested layout that crashed the app. Changes are now handled on the next pass of the run loop.</p>
+      </section>
+      <section class="case-section" aria-labelledby="footprint">
+        <h2 id="footprint">Keeping the monitor light</h2>
+        <p>A system monitor that shows up in its own CPU graph is doing it wrong, so each reader was timed. Most take well under a millisecond. Two did not. Asking for a volume's free space the way Finder counts it, including purgeable space, kept the system's purgeable-space accounting busy and cost more CPU than the rest of the app combined; switching to the plain free-space figure took that reader from 4.7 ms to 0.17 ms. Temperature sensors take about 50 ms to read, so they are only polled while the sensors module is turned on, as is Bluetooth, which calls out to System Information. Process lists are only fetched while a popup that shows them is open.</p>
+      </section>
+      <section class="case-section" aria-labelledby="release">
+        <h2 id="release">Packaging and release</h2>
+        <p>The icon, a small chip with a pulse running through it, is a single hand-drawn SVG, and every size is generated at build time. One script runs the Rust tests, builds the static library, compiles the Swift app for macOS 13 and later and signs it; a second packs an 870 KB drag-to-Applications disk image whose arrow is the same pulse line. BitMeter opens at login by default, and turning that off in settings sticks. The website, written in plain HTML, CSS and JavaScript, includes a working copy of the menu bar: its widgets update every second and clicking one opens that module's popup.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="latch.html">Latch · Window manager for Apple Silicon Macs</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>CodeLens | AI Architecture Visualizer &amp; Repo Auditor · Aakash Padhiyar</title>
+  <meta name="description" content="CodeLens by Aakash Padhiyar turns pasted code or a public GitHub repo into an interactive dependency graph with audit findings and optional free AI explanations.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/codelens.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/codelens.html">
+  <meta property="og:title" content="CodeLens | Aakash Padhiyar">
+  <meta property="og:description" content="An architecture visualizer that turns code or a GitHub repo into an interactive dependency graph with audit findings.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/codelens.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/codelens.html",
+          "name": "CodeLens",
+          "description": "A case study on building CodeLens, a browser-only architecture visualizer and repo auditor with optional free AI review.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/codelens.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/codelens.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "CodeLens" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">CodeLens</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Developer tools · Web</p>
+        <h1 id="case-title">CodeLens</h1>
+        <p class="case-lede">Paste source code or point it at a public GitHub repo and see how it fits together. CodeLens draws the modules as a layered dependency graph, scores the codebase, and explains what it found. It runs entirely in the browser with no build step.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://aakashpadhiyar.github.io/codelens/">Open CodeLens</a>
+        <p><a class="line-link" href="https://github.com/aakashpadhiyar/codelens">View the source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="graph">
+        <h2 id="graph">From code to a graph</h2>
+        <p>Imports are read from JavaScript, TypeScript, Python, Go, Java, and C files, resolved to the other files in the project, and laid out in layers from entry points to data and packages. Each module is classified as an entry point, UI, service, data access, queue, or utility, and edges are coloured by what they carry. A single pasted file is drawn as functions and the calls between them instead.</p>
+      </section>
+      <section class="case-section" aria-labelledby="audit">
+        <h2 id="audit">An audit, not just a picture</h2>
+        <p>The same graph feeds a 0&ndash;100 health score and a list of findings: circular dependencies, hard-coded secrets, risky calls such as <code>eval</code> and <code>innerHTML</code>, UI code that reaches straight into the database, oversized files, and modules everything depends on. Clicking a finding jumps to the nodes involved. A GitHub repo is fetched straight from GitHub&rsquo;s public API, up to 80 files, shallowest first.</p>
+      </section>
+      <section class="case-section" aria-labelledby="ai">
+        <h2 id="ai">Optional AI review</h2>
+        <p>One button sends the graph summary to any OpenAI-compatible endpoint: Pollinations with no key, a local Ollama model, or Groq and OpenRouter free tiers. With a file selected it also sends the first 4,000 characters of that file, and the page says so before it does.</p>
+      </section>
+      <section class="case-section" aria-labelledby="limits">
+        <h2 id="limits">Where it stops</h2>
+        <p>The analysis uses regular expressions rather than a real parser, so dynamic imports and unusual syntax can be missed and the results are approximate. Only the fifteen most-used packages are drawn, GitHub&rsquo;s unauthenticated limit is 60 requests an hour, and private repositories are not supported.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="studyai.html">StudyAI · AI tutor for your books</a>
+    </nav>
+  </main>
+</body>
+</html>

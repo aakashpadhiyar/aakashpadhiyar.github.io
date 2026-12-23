@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Latch | Window Manager for Apple Silicon Macs · Aakash Padhiyar</title>
+  <meta name="description" content="Latch by Aakash Padhiyar is a menu bar window manager for Apple Silicon Macs, with a Rust layout engine, a Swift app, keyboard shortcuts and drag-to-snap with a live preview.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/latch.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/latch.html">
+  <meta property="og:title" content="Latch | Aakash Padhiyar">
+  <meta property="og:description" content="A 700 KB window manager for Apple Silicon Macs: Rust layout engine, Swift app, shortcuts and drag-to-snap.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/latch.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/latch.html",
+          "name": "Latch",
+          "description": "A case study on building Latch, a menu bar window manager for Apple Silicon Macs with a Rust layout engine and a Swift app.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/latch.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/latch.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Latch" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Latch</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Desktop · macOS</p>
+        <h1 id="case-title">Latch</h1>
+        <p class="case-lede">A free window manager that lives in the menu bar of Apple Silicon Macs. Windows snap to halves, quarters, thirds and two thirds with Control-Option shortcuts, or by dragging them to a screen edge, where a translucent preview shows where they will land. It restores windows to their earlier size, moves them between displays, switches to top, middle and bottom layouts on portrait screens, and opens at login. The app is 1.1 MB, the download 700 KB, and it makes no network connections.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://github.com/aakashpadhiyar/latch/releases/latest/download/Latch.dmg">Download for Mac</a>
+        <p><a class="line-link" href="https://aakashpadhiyar.github.io/latch/">Visit the Latch website</a> · <a class="line-link" href="https://github.com/aakashpadhiyar/latch">source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="architecture">
+        <h2 id="architecture">A Rust layout engine under a Swift app</h2>
+        <p>Every layout is a block of cells on a 24 by 12 grid, or 12 by 24 on a portrait display. A small Rust library owns that table and all the geometry: turning cells into a window frame inside the usable screen area, deciding which edge zone the cursor is in during a drag, mapping a window to another display at the same relative size, and centering. It is exposed to Swift through a plain C header of ten functions, compiled as a static library with link-time optimization, and unit tested on its own. The Swift app handles everything macOS-specific: the menu bar, global shortcuts registered with the system hotkey API, the Accessibility calls that move windows, and the SwiftUI settings and setup windows.</p>
+      </section>
+      <section class="case-section" aria-labelledby="drag">
+        <h2 id="drag">Drag to snap</h2>
+        <p>When the mouse button goes down, Latch asks Accessibility which window is under the cursor. It only treats the gesture as a window move once that window's position changes while its size stays the same, so resizing and ordinary clicks are left alone. While the window moves, the cursor is tested against the edge zones, and a borderless, click-through panel animates to the frame the window would take. On release the window is placed there. The zones mirror the layouts: corners for quarters, the side edges for halves, the bottom edge for thirds and two thirds, and the top edge for maximize.</p>
+      </section>
+      <section class="case-section" aria-labelledby="constraints">
+        <h2 id="constraints">Windows that refuse to resize</h2>
+        <p>Testing across real apps showed that some windows ignore the requested size. System Settings will not grow wider than 740 points, and a download manager would not shrink below 925, so a right-half snap either left the window stranded or pushed it off screen. After placing a window, Latch now reads back its real size and, if the app overruled it, aligns it flush with whichever screen edge the target touches, or centers it in the target, and keeps it on screen. Apps that animate their windows for assistive tools, such as Chrome and Electron apps, have that mode switched off for the move and back on afterwards.</p>
+      </section>
+      <section class="case-section" aria-labelledby="permissions">
+        <h2 id="permissions">Permissions, explained plainly</h2>
+        <p>Moving another app's windows needs Accessibility access, and the newest macOS asks the user to choose between full control and control of chosen apps only, with a warning that lists everything the full level could allow. Latch opens a setup window on launch until access is granted, walks through each dialog, and states exactly what it uses: window positions and sizes, and nothing else. Keystrokes are never read, because shortcuts are registered with macOS rather than captured, and there is no networking code at all. The window updates the moment access is granted, without a restart.</p>
+      </section>
+      <section class="case-section" aria-labelledby="release">
+        <h2 id="release">Packaging and release</h2>
+        <p>The icon and menu bar artwork are single SVG files; every size is generated at build time. One script builds the Rust library, runs its tests, compiles the Swift app for macOS 13 and later, signs it, and packs a drag-to-Applications disk image with a custom background. Releases are published on GitHub, and the website's download button always points at the latest one. The website itself includes a working demo, written in plain JavaScript, that uses the same layouts and drag zones as the app.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="indie-player-pro.html">Indie Player Pro · Android player for Apple Silicon Macs</a>
+    </nav>
+  </main>
+</body>
+</html>

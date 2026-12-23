@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>caffai | Keep-Awake App and CLI for macOS · Aakash Padhiyar</title>
+  <meta name="description" content="caffai by Aakash Padhiyar keeps a Mac awake for as long as the work does: a set time, a command, an app, a growing download or a coding agent. Rust core, SwiftUI menu bar app, CLI for macOS and Linux.">
+  <meta name="author" content="Aakash Padhiyar">
+  <link rel="canonical" href="https://aakashpadhiyar.github.io/projects/caffai.html">
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aakashpadhiyar.github.io/projects/caffai.html">
+  <meta property="og:title" content="caffai | Aakash Padhiyar">
+  <meta property="og:description" content="Keep-awake for the menu bar and the terminal: Rust core, SwiftUI app, Focus Run and closed-lid mode, no telemetry.">
+  <link rel="stylesheet" href="../assets/css/portfolio.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://aakashpadhiyar.github.io/projects/caffai.html#page",
+          "url": "https://aakashpadhiyar.github.io/projects/caffai.html",
+          "name": "caffai",
+          "description": "A case study on building caffai, a keep-awake menu bar app and CLI for macOS with a Rust core and a SwiftUI app.",
+          "author": {
+            "@type": "Person",
+            "@id": "https://aakashpadhiyar.github.io/#aakash-padhiyar",
+            "name": "Aakash Padhiyar",
+            "url": "https://aakashpadhiyar.github.io/"
+          },
+          "breadcrumb": { "@id": "https://aakashpadhiyar.github.io/projects/caffai.html#breadcrumbs" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aakashpadhiyar.github.io/projects/caffai.html#breadcrumbs",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashpadhiyar.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "caffai" }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html" aria-label="Aakash Padhiyar, home">
+        <span class="monogram" aria-hidden="true">AP</span>
+        <span>Aakash<br>Padhiyar</span>
+      </a>
+      <a class="line-link" href="../index.html#projects">Selected work</a>
+    </div>
+  </header>
+
+  <main class="shell case-study" id="main" tabindex="-1">
+    <nav class="case-breadcrumbs overline" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">caffai</span>
+    </nav>
+    <article aria-labelledby="case-title">
+      <header class="case-heading">
+        <p class="overline">Desktop · macOS · Linux CLI</p>
+        <h1 id="case-title">caffai</h1>
+        <p class="case-lede">A free, open source keep-awake utility for the Mac, run from the menu bar or the terminal. Most tools of this kind offer a timer and a switch, but work rarely ends on a timer, so caffai can also end a session when the thing you are waiting for is done: a command exits, an app quits, a download stops growing, or a coding agent stops refreshing its signal. Profiles can live in a project folder, Focus Run keeps chosen apps at full speed while the rest are slowed or paused, and a small root helper lets a MacBook keep working with the lid closed. The background process uses about 3 MB of memory and no measurable CPU when idle, and caffai makes no network connections.</p>
+        <p class="case-byline">Built by <a href="../index.html#about">Aakash Padhiyar</a></p>
+        <a class="action action-dark" href="https://github.com/aakashpadhiyar/caffai/releases/latest/download/caffai.dmg">Download for Mac</a>
+        <p><a class="line-link" href="https://aakashpadhiyar.github.io/caffai/">Visit the caffai website</a> · <a class="line-link" href="https://github.com/aakashpadhiyar/caffai">source on GitHub</a></p>
+      </header>
+
+      <section class="case-section" aria-labelledby="architecture">
+        <h2 id="architecture">One Rust process owns the session</h2>
+        <p>caffai started as a Swift-only app, then the core was rewritten in Rust so the same command line tool could run on Linux. The caffai binary is the CLI and, run as caffai serve, the background process that holds the session: power assertions, timers, watches, signals and safety stops. It talks to everything else over a Unix socket, one JSON line each way, with permissions limited to the user. The SwiftUI menu bar app does no power management at all; it polls the core once a second and sends it commands, so a session started in the terminal shows up in the menu and the other way round. The core starts on demand and exits after a minute with nothing to do. Keeping the JSON identical to what the Swift app already decoded, down to the date format, meant the app needed no bridging code. One measurement changed the app too: it re-rendered its view every second even with the menu closed and used 0.9% CPU doing it. Publishing only real changes brought that to 0.1%.</p>
+      </section>
+      <section class="case-section" aria-labelledby="endings">
+        <h2 id="endings">Ending a session when the work ends</h2>
+        <p>Besides a duration or a clock time, a session can follow a command (caffai run -- cargo build passes output and exit code through), an app, a process ID, or a file that is still growing, which is how most downloads and exports finish. Coding agents were the motivating case: a run that dies when the laptop sleeps halfway is a waste, and a long timer keeps the machine up all night after the agent has stopped. caffai uses a named signal with a time-to-live. The agent's hooks refresh it on every prompt and tool call and turn it off when the agent stops; if the agent hangs, nothing refreshes it and the session lapses on its own. Profiles in a project's .caffai.toml merge key by key over the user's file and the built-ins, and a key caffai doesn't support is refused rather than ignored, so a typo can't silently start the wrong session.</p>
+      </section>
+      <section class="case-section" aria-labelledby="focus">
+        <h2 id="focus">Focus Run, and undoing it after a crash</h2>
+        <p>macOS can't keep one app awake while the others sleep, because sleep is system-wide. Focus Run keeps the Mac awake and moves every app you didn't choose into the background priority band, or pauses it with SIGSTOP. Every change is written to a ledger on disk before it is made, so the next launch or CLI call can put everything back even if the core was killed outright. Kept apps include their whole process tree, which turned out to matter in testing: a browser launched from inside the editor counts as part of the editor. Opening a frozen app resumes it within a second, and apps playing audio are only ever slowed. In a real test that kept only Visual Studio Code, 19 other apps moved to the background band, a CPU benchmark in the kept app ran in the same 0.24 s as before, and turning it off restored every app's exact priority. Background priority did not reliably cut an app's download speed when measured, so caffai makes no bandwidth claim for it.</p>
+      </section>
+      <section class="case-section" aria-labelledby="lid">
+        <h2 id="lid">Working with the lid closed</h2>
+        <p>A MacBook sleeps when the lid closes whatever an app asks, so closed-lid mode needs a root helper. It is a small daemon that watches for a caffai process holding an assertion named "caffai lid", runs pmset disablesleep while it exists, and undoes it within a second when it is gone, including after a crash. It only trusts the binaries it was installed with, and puts the Mac to sleep if the lid is still shut 20 seconds after a session ends. Testing turned up something unexpected: with sleep disabled, the built-in display stays powered behind the closed lid. caffai now turns its brightness to zero when the lid closes and restores the exact level when it opens, saving the level to disk first so it survives a crash. In a test with the lid shut for 65 seconds, a 3-second heartbeat logged no gaps and brightness went from 0.495 to 0 and back to 0.495.</p>
+      </section>
+      <section class="case-section" aria-labelledby="release">
+        <h2 id="release">Packaging, Homebrew and Gatekeeper</h2>
+        <p>One script runs the Rust tests and builds the app; a second makes an 825 KB disk image, a source tarball and a Homebrew tap with its checksums filled in. The tap has a cask for the app and a formula that builds the command from source on macOS or Linux, with shell completions. Two release bugs came from macOS security. Copying a newly signed binary over an older one in place left the system with a stale signature, and it killed the new binary on launch. And because the app is signed but not notarized, Gatekeeper killed the caffai command installed by the cask on every run; the cask now clears the download quarantine after install. The website, written in plain HTML, CSS and JavaScript, has a working copy of the menu, built against a render of the real SwiftUI view, and a terminal that plays back real output.</p>
+      </section>
+    </article>
+    <nav class="case-related" aria-label="Related work">
+      <a class="line-link" href="../index.html#projects">All portfolio projects</a>
+      <a class="line-link" href="bitmeter.html">BitMeter · Menu bar system monitor</a>
+      <a class="line-link" href="latch.html">Latch · Window manager for Apple Silicon Macs</a>
+    </nav>
+  </main>
+</body>
+</html>
